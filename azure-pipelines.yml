@@ -1,0 +1,14 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- script: echo "Starting Databricks Pipeline"
+
+- script: |
+    pip install databricks-cli
+
+- script: |
+    databricks workspace ls
