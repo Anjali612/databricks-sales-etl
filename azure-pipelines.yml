@@ -5,10 +5,10 @@ pool:
   vmImage: 'ubuntu-latest'
 
 steps:
-- script: echo "Starting Databricks Pipeline"
+
+- script: pip install databricks-cli
+  displayName: Install CLI
 
 - script: |
-    pip install databricks-cli
-
-- script: |
-    databricks workspace ls
+    databricks workspace import_dir notebooks /Shared/notebooks
+  displayName: Deploy Notebooks
