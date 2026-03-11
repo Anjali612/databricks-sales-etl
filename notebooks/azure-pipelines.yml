@@ -6,11 +6,9 @@ pool:
 
 steps:
 
-- script: echo "Starting Sales ETL CI/CD Pipeline"
-  displayName: 'Start Pipeline'
-
 - script: pip install databricks-cli
-  displayName: 'Install Databricks CLI'
+  displayName: Install CLI
 
-- script: echo "Deploying Notebooks"
-  displayName: 'Deploy Step'
+- script: |
+    databricks workspace import_dir notebooks /Shared/notebooks
+  displayName: Deploy Notebooks
