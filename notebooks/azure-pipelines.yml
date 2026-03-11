@@ -12,3 +12,7 @@ steps:
 - script: |
     databricks workspace import_dir notebooks /Shared/notebooks
   displayName: Deploy Notebooks
+
+- script: |
+    databricks jobs run-now --job-id 123456
+  displayName: Run Sales ETL Job
